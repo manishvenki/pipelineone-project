@@ -87,8 +87,7 @@ export const LandingPage = () => {
         </h1>
 
         <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
-          Pipeline One is a modern, lightweight DevOps automation platform designed for static websites. 
-          Connect your GitHub account or upload ZIP archives with instant framework detection and seamless Vercel edge deployment.
+          Pipeline One is a streamlined DevOps automation platform that helps developers connect source repositories, automate build workflows and deploy static websites through a unified interface.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -114,7 +113,7 @@ export const LandingPage = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
             </div>
-            <span>pipeline-one --arctic-edition</span>
+            <span>pipeline.one/status</span>
             <span className="text-emerald-700 font-semibold flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Production Verified
             </span>
@@ -406,7 +405,7 @@ export const LandingPage = () => {
           </div>
 
           <div>
-            &copy; {new Date().getFullYear()} Pipeline One. Arctic Professional Edition.
+            &copy; {new Date().getFullYear()} Pipeline One. All rights reserved.
           </div>
         </div>
       </footer>

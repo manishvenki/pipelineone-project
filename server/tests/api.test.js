@@ -61,6 +61,18 @@ test('API - User Registration & Authentication Flow', async () => {
 
   const token = regData.token;
 
+  // 1b. Registration with short password (< 8 chars) should be rejected with 400
+  const shortPassRes = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Short Pass User',
+      email: `short-${Date.now()}@test.com`,
+      password: 'short',
+    }),
+  });
+  assert.equal(shortPassRes.status, 400);
+
   // 2. Duplicate registration should be rejected with 409
   const dupRes = await fetch(`${baseUrl}/api/auth/register`, {
     method: 'POST',
@@ -102,6 +114,23 @@ test('API - User Registration & Authentication Flow', async () => {
   const meData = await meRes.json();
   assert.equal(meData.user.email, userPayload.email);
   assert.ok(['arctic', 'dark'].includes(meData.user.settings.theme));
+
+  // 5b. Update user settings with official theme 'arctic'
+  const updateSettingsRes = await fetch(`${baseUrl}/api/auth/settings`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      theme: 'arctic',
+      notifications_enabled: true,
+      auto_deploy_enabled: false,
+    }),
+  });
+  assert.equal(updateSettingsRes.status, 200);
+  const updatedSettings = await updateSettingsRes.json();
+  assert.equal(updatedSettings.settings.theme, 'arctic');
 
   // 6. GitHub Integration Status check
   const ghStatusRes = await fetch(`${baseUrl}/api/integrations/github/status`, {

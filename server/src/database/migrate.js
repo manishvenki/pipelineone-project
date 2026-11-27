@@ -11,19 +11,19 @@ const runMigrations = async () => {
     if (fs.existsSync(migrationPath)) {
       const sql = fs.readFileSync(migrationPath, 'utf8');
       await db.query(sql);
-      logger.info('Phase 2 PostgreSQL migrations applied successfully.');
+      logger.info('PostgreSQL schema migrations (v2) applied successfully.');
     }
     const phase3MigrationPath = path.resolve(process.cwd(), 'src/database/phase3_migration.sql');
     if (fs.existsSync(phase3MigrationPath)) {
       const sql3 = fs.readFileSync(phase3MigrationPath, 'utf8');
       await db.query(sql3);
-      logger.info('Phase 3 PostgreSQL migrations applied successfully.');
+      logger.info('PostgreSQL schema migrations (v3) applied successfully.');
     }
     const phase4MigrationPath = path.resolve(process.cwd(), 'src/database/phase4_migration.sql');
     if (fs.existsSync(phase4MigrationPath)) {
       const sql4 = fs.readFileSync(phase4MigrationPath, 'utf8');
       await db.query(sql4);
-      logger.info('Phase 4 PostgreSQL migrations applied successfully.');
+      logger.info('PostgreSQL schema migrations (v4) applied successfully.');
     }
     process.exit(0);
   } else {

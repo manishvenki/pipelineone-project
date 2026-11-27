@@ -27,7 +27,7 @@ export const selectRepoSchema = z.object({
 });
 
 export const updateSettingsSchema = z.object({
-  theme: z.enum(['dark', 'light', 'system']).optional(),
+  theme: z.enum(['dark', 'light', 'system', 'arctic']).optional(),
   notifications_enabled: z.boolean().optional(),
   auto_deploy_enabled: z.boolean().optional(),
 });
@@ -41,13 +41,13 @@ export const connectPatSchema = z.object({
     .or(z.string().trim().min(20)),
 });
 
-// Phase 2: Docker Hub validation
+// Docker Hub validation
 export const connectDockerHubSchema = z.object({
   username: z.string().trim().min(2, 'Docker Hub username is required').max(100),
   personalAccessToken: z.string().trim().min(8, 'Docker Hub Personal Access Token is required'),
 });
 
-// Phase 2: Jenkins validation
+// Jenkins validation
 export const connectJenkinsSchema = z.object({
   serverUrl: z.string().trim().url('Invalid Jenkins server URL (must start with http:// or https://)'),
   username: z.string().trim().min(1, 'Jenkins username is required'),
@@ -55,12 +55,12 @@ export const connectJenkinsSchema = z.object({
   displayName: z.string().trim().max(100).optional(),
 });
 
-// Phase 2: Vercel Token validation
+// Vercel Token validation
 export const connectVercelSchema = z.object({
   token: z.string().trim().min(10, 'Vercel access token is required'),
 });
 
-// Phase 2: Docker Build Trigger validation
+// Docker Build Trigger validation
 export const triggerBuildSchema = z.object({
   projectId: z.string().uuid().or(z.string().min(1, 'Project ID is required')),
   imageName: z

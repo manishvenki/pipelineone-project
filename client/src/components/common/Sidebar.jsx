@@ -105,8 +105,8 @@ export const Sidebar = ({ isOpen, onClose }) => {
           </div>
 
           <div className="text-[11px] text-slate-500 px-1 flex items-center justify-between">
-            <span>Pipeline One v5.0</span>
-            <span className="text-emerald-600 font-semibold font-mono">Production Ready</span>
+            <span>Pipeline One</span>
+            <span className="text-emerald-600 font-semibold font-mono">Operational</span>
           </div>
         </div>
       </aside>
