@@ -1,185 +1,303 @@
-# Pipeline One 🚀
-### Modern DevOps Automation Platform for Static Website Projects
+<div align="center">
 
-> **"From Repository to Deployment. Simplified."**
+# Pipeline One
 
-Pipeline One is a lightweight DevOps automation platform designed primarily for static website projects. It bridges the gap between source code repositories (GitHub, local archives) and cloud deployment pipelines through intelligent static project heuristics, AES-256-GCM encrypted credential vaults, programmatic Jenkins Declarative Pipeline orchestration, multi-stage Docker containerization, native Vercel Git edge delivery, and real-time Server-Sent Events (SSE) telemetry.
+### **From Repository to Deployment. Simplified.**
+
+An enterprise-grade DevOps automation platform that connects source code repositories, detects static website frameworks, orchestrates automated CI/CD pipelines, generates minimal container images, and deploys directly to edge CDN networks.
+
+[![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js_20-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![GitHub](https://img.shields.io/badge/GitHub_API-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Jenkins](https://img.shields.io/badge/Jenkins_CI-D24939?style=for-the-badge&logo=jenkins&logoColor=white)](https://www.jenkins.io/)
+[![Vercel](https://img.shields.io/badge/Vercel_Edge-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
 ---
 
-## 📌 Development Status: Complete (All 5 Phases Production-Ready)
+[Explore Features](#-key-features) • [Application Screenshots](#-application-screenshots) • [Architecture](#-system-architecture) • [10-Stage Pipeline](#-the-10-canonical-stages) • [Quick Start](#-quick-start--local-installation) • [API Reference](docs/API.md)
 
-- [x] **Phase 1: Foundation, Application Architecture & GitHub Integration** *(Completed & Verified)*
-- [x] **Phase 2: Real Platform Integrations (Docker Hub, Jenkins, Vercel) & Containerization Engine** *(Completed & Verified)*
-- [x] **Phase 3: Automated CI/CD Pipeline Orchestration Engine** *(Completed & Verified)*
-- [x] **Phase 4: Real-Time Pipeline Visualization, Monitoring & Deployment Analytics** *(Completed & Verified)*
-- [x] **Phase 5: Production Hardening, Multi-Target Routing & Enterprise Release** *(Completed & Verified)*
-- [x] **Design Standard: Arctic Professional Design System** *(Standardized across all pages & modals)*
-- [x] **Vercel Deployment: Direct Git Integration Architecture** *(Zero placeholder fallbacks; authentic source builds)*
+</div>
 
 ---
 
-## 1. Overview
-Pipeline One eliminates manual deployment complexity for frontend engineers and small DevOps teams. By analyzing static web repositories, Pipeline One automatically generates declarative CI/CD pipelines, provisions multi-stage Docker container environments, verifies build artifacts, and coordinates real-time deployments to modern edge platforms without requiring engineers to manually author Jenkinsfiles or configure webhooks from scratch.
+## 📖 Introduction
 
-## 2. Problem Statement
-Deploying static web applications often presents fragmented hurdles:
-1. **Toolchain Disconnection:** Developers switch between GitHub, Jenkins, Docker Hub, and Vercel consoles just to observe a single commit's deployment.
-2. **Boilerplate Fatigue:** Writing repetitive Jenkinsfiles, Dockerfiles, and Nginx configurations for every single static project.
-3. **Secret Exposure Risk:** Pipeline logs frequently leak Personal Access Tokens, API keys, and deployment passwords.
-4. **Visibility Gaps:** Lack of real-time build streaming and granular stage timing makes pinpointing deployment failures tedious.
-5. **Placeholder Deployment Regressions:** Many CI orchestrators report deployment success without actually deploying genuine user source code.
+**Pipeline One** is a lightweight, unified DevOps automation platform engineered specifically for modern frontend and static website projects. 
 
-Pipeline One solves this by acting as a single, secure control plane that unifies source code, containerization, CI execution, and authentic edge hosting into an observable 10-stage visual workflow.
+Deploying static websites typically requires juggling multiple disparate platforms: authorizing source control in GitHub, setting up Jenkins webhook triggers, authoring Dockerfiles, configuring image repositories on Docker Hub, and wiring deployments to Vercel. 
 
-## 3. Official Design System: Arctic Professional
-Pipeline One adopts the **Arctic Professional** enterprise design system across every layout, page, table, and modal:
-- **Primary Background:** `#F8FAFC` (`bg-slate-50`)
-- **Main Surfaces & Cards:** `#FFFFFF` (`bg-white`)
-- **Secondary Surfaces:** `#F1F5F9` (`bg-slate-100`)
-- **Borders & Dividers:** `#E2E8F0` (`border-slate-200`)
-- **Primary Corporate Blue:** `#2563EB` (`bg-blue-600`, hover `#1D4ED8`)
-- **Primary Text:** `#0F172A` (`text-slate-900`)
-- **Secondary Text:** `#64748B` (`text-slate-500` / `text-slate-600`)
-- **Status Accents:** Success `#16A34A` (Emerald), Warning `#D97706` (Amber), Error `#DC2626` (Red).
+Pipeline One brings all these capabilities into a single, cohesive dashboard with an **Arctic Professional** enterprise design system:
+- **Zero-Friction Ingestion**: Connect GitHub repositories via OAuth 2.0 / PAT or upload standalone ZIP project archives.
+- **Automated Framework Heuristics**: Automatically inspects project structure, classifies build tools (Vite, React, Astro, Next.js, Pure HTML/CSS), and suggests build commands.
+- **Deterministic 10-Stage Orchestration**: Dispatches end-to-end continuous delivery pipelines with real-time Server-Sent Events (SSE) telemetry and interactive node visualizers.
+- **Real Vercel Deployments**: Links directly to Vercel's Build Engine via Git Integration (`gitSource`), compiling and deploying genuine application source code to live edge domains.
+- **Security-First Credential Vault**: Secures platform secrets with AES-256-GCM encryption, server-side log redaction, and SSRF defense.
 
-## 4. Key Platform Features
-- 🐙 **GitHub Integration & Repository Explorer:** Full OAuth 2.0 flow with signed HMAC states, personal access token connection, live repository browsing, branch selection, and directory inspection.
-- 📦 **Direct ZIP Archive Upload:** Drag-and-drop static project archive upload with strict Zip-Slip path traversal defense.
-- 🔍 **Static Project Heuristics Engine:** Automatic framework detection for Pure HTML/CSS/JS, Vite + React, Astro, and Create React App with automatic build command and output directory inference.
-- 🐳 **Docker Hub & Multi-Stage Container Engine:** Generates production-ready `nginx:alpine-slim` containers (reducing image size from >600MB to ~25MB) with automated Docker Hub registry pushing.
-- 🏗️ **Jenkins Pipeline Automation:** Programmatic Declarative Jenkinsfile generation, CSRF crumb tracking, queue item allocation, and console streaming.
-- ▲ **Vercel Git Integration Deployment:** Automatically links GitHub repositories to Vercel projects and triggers native Vercel build engines from the genuine repository source (`gitSource`). Fallback uploads verified static workspace assets directly (zero placeholder HTML).
-- 🎨 **10-Stage Pipeline Visualizer:** Interactive connected node visualizer (`github_source` → `jenkins_queue` → `source_checkout` → `dependencies` → `build` → `validation` → `docker_build` → `docker_publish` → `vercel_deploy` → `verification`) with live duration tooltips and stage filter clicks.
-- 🔒 **Server-Side Secret Redaction:** Strict regex masking prevents GitHub PATs, Vercel tokens, JWTs, Bearer headers, passwords, and Jenkins tokens from ever being persisted or broadcasted over SSE.
-- 💻 **Live Terminal Console:** Developer log console with timestamps, stage tags, search filter, log level toggles (`INFO`, `WARN`, `ERROR`, `SUCCESS`), pause/resume streaming, auto-scroll lock, copy to clipboard, and `.txt` file export.
-- 📊 **Deployment Analytics & Telemetry:** Stacked daily frequency charts, SVG reliability gauges, build latency benchmarks (fastest, average, slowest), and project volume breakdowns.
-- 🔔 **In-App Notification Center:** Navbar bell with unread badge counter, stage event alerts (start, build pass/fail, docker publish, vercel live, cancel), and direct navigation to pipeline executions.
-- 🛡️ **Multi-Tenant Authorization Isolation:** Complete data and execution isolation between users verified across all 16 database entities.
+---
 
-## 5. Technology Stack
+## 📸 Application Screenshots
 
-| Layer | Technologies |
-|---|---|
-| **Frontend** | React 18 (Code-split with `React.lazy`), Vite 6, Tailwind CSS (Arctic Professional), React Router v6, Lucide React |
-| **Backend** | Node.js (v20+), Express.js, REST APIs, Server-Sent Events (SSE) |
-| **Databases** | PostgreSQL (Primary Relational with 16 tables), MongoDB Atlas (Secondary Diagnostics) |
-| **Containerization** | Docker Engine CLI, Multi-stage Nginx Alpine & Node Alpine images |
-| **Security** | AES-256-GCM Vault, SSRF DNS Validator, Bcrypt, JWT, Helmet, Express Rate Limit |
-| **Reverse Proxy** | Nginx Alpine (SPA rewrite, Gzip compression, SSE proxying) |
-| **Testing** | Node.js Native Test Runner (`node --test`), 16 Test Suites, 59 Passing Tests |
+Captured directly from the running Pipeline One production application in the **Arctic Professional** design theme:
 
-## 6. System Architecture
+### 01. Landing Page
+*Public homepage presenting the value proposition, 10-stage workflow, and ecosystem integrations.*
+![Pipeline One Landing Page](docs/screenshots/01-landing.png)
+
+---
+
+### 02. Authentication Experience
+*Secure login and registration interfaces featuring independent password visibility controls and validation.*
+| Sign In Interface | Account Registration Interface |
+| :---: | :---: |
+| ![Pipeline One Login](docs/screenshots/02-login.png) | ![Pipeline One Register](docs/screenshots/03-register.png) |
+
+---
+
+### 03. DevOps Control Center & Dashboard
+*Real-time overview displaying 6 KPI metrics, active running pipelines, and recent execution records.*
+![Pipeline One Dashboard Overview](docs/screenshots/04-dashboard.png)
+
+---
+
+### 04. Projects Registry & Repository Import
+*Project catalog with framework badges, automated build suggestions, and repository selection modal.*
+| Projects Catalog | GitHub Repository Selector |
+| :---: | :---: |
+| ![Pipeline One Projects](docs/screenshots/05-projects.png) | ![Pipeline One GitHub Integration](docs/screenshots/06-github-integration.png) |
+
+---
+
+### 05. Platform Integrations Hub
+*Centralized credentials management for GitHub, Docker Hub, Jenkins, and Vercel with live latency verification.*
+![Pipeline One Integrations Hub](docs/screenshots/07-integrations.png)
+
+---
+
+### 06. Pipeline Configuration & Execution Visualizer
+*Interactive 10-stage canonical pipeline visualizer streaming real-time stage transitions via Server-Sent Events (SSE).*
+| Pipeline Configuration Modal | 10-Stage Canonical Visualizer |
+| :---: | :---: |
+| ![Pipeline One Pipeline Config](docs/screenshots/08-pipeline-configuration.png) | ![Pipeline One Pipeline Execution](docs/screenshots/09-pipeline-execution.png) |
+
+---
+
+### 07. Build Logs & Live Terminal
+*High-contrast dual-mode terminal log viewer with server-side secret masking, search, and download features.*
+![Pipeline One Build Logs Terminal](docs/screenshots/10-build-logs.png)
+
+---
+
+### 08. Deployments Console & Analytics
+*Comprehensive deployment history with rollback controls and real-time reliability telemetry.*
+| Deployments Console | Deployment Analytics Dashboard |
+| :---: | :---: |
+| ![Pipeline One Deployments](docs/screenshots/11-deployment-history.png) | ![Pipeline One Analytics](docs/screenshots/12-analytics.png) |
+
+---
+
+### 09. Platform Settings
+*User profile management, Arctic Professional theme active status, and database infrastructure health.*
+![Pipeline One Platform Settings](docs/screenshots/13-settings.png)
+
+---
+
+## ✨ Key Features
+
+- **GitHub Repository Synchronization**: OAuth 2.0 authorization or fine-grained PAT support. Automatically tracks repositories, branches, and commit SHAs.
+- **Secure ZIP Project Uploads**: Drag-and-drop standalone static projects up to 50MB with anti-ZipSlip path traversal checks and decompression bomb limits.
+- **Automatic Framework Detection**: Zero-config heuristics that inspect file trees and manifests to detect Vite, React, Astro, Next.js, and Pure HTML/CSS.
+- **10 Canonical Stages of Orchestration**: Deterministic lifecycle from source checkout to live verification probes with SSE streaming.
+- **Docker Hub Container Registry**: Automated generation of multi-stage Dockerfiles and publication of minimal Nginx Alpine images.
+- **Jenkins CI Automation**: HTTP Basic Auth with API Tokens, SSRF defense, CSRF Crumb handling, and job execution monitoring.
+- **Vercel Git Integration**: Connects repository sources directly to Vercel's global edge network (`gitSource`), deploying real user source code with 0 placeholder sites.
+- **Live Terminal Log Streaming**: Real-time log broadcasting with server-side secret masking (GitHub PATs, Vercel tokens, Docker credentials).
+- **Security-First Architecture**: AES-256-GCM encryption for all stored platform credentials, bcrypt password hashing, and HMAC webhook verification.
+- **Arctic Professional Design System**: Crisp corporate aesthetic (#F8FAFC canvas, #FFFFFF cards, #2563EB primary corporate blue, #0F172A typography).
+
+---
+
+## 🏛️ System Architecture
+
+```mermaid
+graph TD
+    User["Developer / DevOps Engineer"] -->|Browser HTTPS| Client["Pipeline One Client (React + Vite SPA)"]
+    Client -->|REST API / SSE Streams| API["Pipeline One Backend (Node.js + Express)"]
+    
+    subgraph Core Services
+        API --> Auth["Authentication & JWT Security"]
+        API --> Vault["AES-256-GCM Credential Vault"]
+        API --> Orchestrator["CI/CD Pipeline Engine (10 Stages)"]
+        API --> SSE["Real-Time SSE Telemetry"]
+        API --> Redactor["Server-Side Secret Masking"]
+    end
+    
+    subgraph Persistence Layer
+        API --> PG[("PostgreSQL 16 (Primary Core)")<br/>16 Relational Tables & Indexes]
+        API -.-> Mongo[("MongoDB Atlas (Optional)")<br/>Document Scans & Raw Logs]
+    end
+    
+    subgraph External Toolchain
+        Orchestrator -->|OAuth / Webhooks| GitHub["GitHub (Repos & Branches)"]
+        Orchestrator -->|REST API / Crumb| Jenkins["Jenkins CI (Build Jobs)"]
+        Orchestrator -->|Docker Daemon / Registry| DockerHub["Docker Hub (Nginx Alpine)"]
+        Orchestrator -->|gitSource Integration| Vercel["Vercel Build Engine & Edge CDN"]
+    end
+    
+    Vercel --> LiveWebsite["Live Production Static Website (200 OK)"]
 ```
-                                  PIPELINE ONE
-                          SYSTEM ARCHITECTURE OVERVIEW
 
-+-----------------------------------------------------------------------------------+
-|                              Client Web Application                                |
-|    (React 18, Vite, Tailwind CSS, Lucide Icons, EventSource Real-Time Client)     |
-+-----------------------------------------------------------------------------------+
-           |                                                      ^
-    HTTPS REST APIs                                        SSE Stream (/stream)
-           |                                                      |
-           v                                                      |
-+-----------------------------------------------------------------------------------+
-|                         Pipeline One Node.js / Express                             |
-|  - Auth & JWT Service (Bcrypt, Cookie Session, HttpOnly)                          |
-|  - AES-256-GCM Credential Vault (GitHub, Docker Hub, Jenkins, Vercel)            |
-|  - Static Project Heuristics Engine (HTML/CSS, React+Vite, Astro, CRA)            |
-|  - Zip-Slip Protected Extraction Engine (Adm-Zip)                                 |
-|  - Pipeline Orchestrator & State Machine (10 Canonical Stages)                    |
-|  - Jenkins Job & Declarative Jenkinsfile Generator                                |
-|  - Docker Engine Subprocess Controller & Multi-Stage Generator                    |
-|  - Vercel Deployment Client (Git Integration & SHA-1 hashing upload fallback)     |
-|  - Server-Side Secret Redaction (Regex Masking)                                    |
-|  - In-App Notification Center & Analytics Telemetry Engine                         |
-+-----------------------------------------------------------------------------------+
-       |                    |                    |                   |
-       v                    v                    v                   v
-+--------------+    +----------------+   +---------------+   +------------------+
-|  PostgreSQL  |    | MongoDB Atlas  |   |    Jenkins    |   |   Docker Engine  |
-|  16 Tables   |    | (Diagnostics)  |   | Orchestration |   |    & Registry    |
-+--------------+    +----------------+   +---------------+   +------------------+
-                                                                      |
-                                                                      v
-                                                              +------------------+
-                                                              |   Vercel Edge    |
-                                                              |    Deployment    |
-                                                              +------------------+
+---
+
+## 🔄 The 10 Canonical Stages
+
+Every deployment in Pipeline One executes a deterministic 10-stage sequence:
+
+```mermaid
+flowchart LR
+    S1["01 Source Inspection"] --> S2["02 Git Checkout"]
+    S2 --> S3["03 Static Detection"]
+    S3 --> S4["04 Dependencies"]
+    S4 --> S5["05 Build Execution"]
+    S5 --> S6["06 Output Validation"]
+    S6 --> S7["07 Docker Build"]
+    S7 --> S8["08 Docker Push"]
+    S8 --> S9["09 Vercel Deployment"]
+    S9 --> S10["10 Live Verification"]
 ```
 
-## 7. CI/CD Workflow (10 Canonical Stages)
-Each deployment execution progresses through 10 ordered milestones:
-1. `github_source`: GitHub webhook payload parsed or manual run dispatched.
-2. `jenkins_queue`: Jenkins build job queued and node worker allocated.
-3. `source_checkout`: Git repository cloned and target commit SHA checked out.
-4. `installing_dependencies`: Package resolution (`npm ci` / `yarn install`).
-5. `build`: Static framework compilation (`npm run build`).
-6. `static_output_validation`: Artifact check verifying non-empty output folder and `index.html`.
-7. `docker_build` *(optional)*: Multi-stage Nginx container image built.
-8. `docker_hub_publish` *(optional)*: Container image tagged and pushed to Docker Hub.
-9. `vercel_deployment`: Vercel Git integration build triggered (or verified static assets uploaded).
-10. `deployment_verification`: Live site HTTP status 200 health check and content verification probe.
+| Stage | Name | Description |
+| :---: | :--- | :--- |
+| **01** | `SOURCE_INSPECTION` | Verifies repository accessibility, branch status, and latest commit SHA. |
+| **02** | `GIT_CHECKOUT` | Clones repository branch or extracts validated ZIP archive. |
+| **03** | `STATIC_DETECTION` | Scans package manifests to detect framework, build command, and output folder. |
+| **04** | `DEPENDENCY_INSTALLATION`| Resolves packages cleanly (`npm ci` / `npm install`) with vulnerability checks. |
+| **05** | `BUILD_EXECUTION` | Executes build scripts and compiles static HTML/CSS/JS artifacts. |
+| **06** | `OUTPUT_VALIDATION` | Asserts that designated output directory exists with valid `index.html`. |
+| **07** | `DOCKER_BUILD` | Builds minimal multi-stage Nginx Alpine container image. |
+| **08** | `DOCKER_HUB_PUSH` | Tags, authenticates, and publishes container image to Docker Hub. |
+| **09** | `VERCEL_DEPLOYMENT` | Triggers Vercel Git Integration to compile and deploy source code to edge CDN. |
+| **10** | `LIVE_VERIFICATION` | Probes live edge URL with automated HTTP GET to verify healthy `200 OK` status. |
 
-## 8. Database Design (16 Relational Tables)
-PostgreSQL relational schema with full foreign-key constraints, cascading deletes, and optimized B-tree composite indexes:
-- `users`: User identity and bcrypt password hashes.
-- `connected_integrations`: Encrypted credential vault (`access_token_enc`, `refresh_token_enc`).
-- `projects`: Static site metadata, source type, detected framework, output dir.
-- `project_repositories`: GitHub repository details, default/selected branch.
-- `user_settings`: User preferences and theme selections (`theme` default: `'arctic'`).
-- `activity_records`: Audit log of user actions.
-- `docker_builds`: Container build records, tags, status, log paths.
-- `docker_images`: Published container image tags, digests.
-- `pipeline_configurations`: Build commands, output dir, per-project webhook secrets.
-- `pipeline_executions`: Run history, commit SHAs, status, live URLs.
-- `pipeline_events`: Line-by-line build logs and event records.
-- `github_webhook_events`: Idempotency tracking (`delivery_id`) and duplicate rejection.
-- `integration_verification_events`: Connectivity verification audit log.
-- `platform_connection_metadata`: External provider API limits and metadata.
-- `pipeline_stage_events`: Granular 10-stage execution telemetry with millisecond durations.
-- `notifications`: In-app notification center records with read state and deep links.
+---
 
-## 9. Security Architecture
-- **Multi-Tenant Isolation:** Complete cross-user access protection. All queries enforce `WHERE user_id = $1`.
-- **AES-256-GCM Vault:** All integration credentials encrypted at rest with 16-byte random IVs and authentication tags.
-- **SSRF Validator (`ssrfValidator.js`):** Asynchronous DNS resolution blocking private subnets (`10.x`, `172.16.x`, `192.168.x`), loopback, and cloud metadata (`169.254.169.254`).
-- **Zip-Slip Defense (`zipService.js`):** Canonical path validation preventing malicious path traversal sequences in uploaded archives.
-- **Webhook Security (`webhookService.js`):** Constant-time HMAC-SHA256 signature verification (`crypto.timingSafeEqual`) and delivery ID idempotency deduplication.
-- **Server-Side Secret Redaction (`logStreamingService.js`):** Regex masking sanitizing all logs before persistence or streaming.
-- **HTTP Security Headers:** Helmet CSP, X-Frame-Options, X-Content-Type-Options: nosniff.
+## 🛠️ Technology Stack
 
-## 10. Installation & Run
+| Layer | Technology | Version | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Frontend Framework** | React | 18.2.0 | Reactive Single-Page Application interface |
+| **Build Tool & Bundler** | Vite | 6.4.5 | Development server and Rollup code-splitting |
+| **Styling & UI Tokens** | Tailwind CSS | 3.4.17 | Arctic Professional design system implementation |
+| **Icons** | Lucide React | 0.344.0 | Consistent iconography |
+| **Backend Runtime** | Node.js | >=18.0.0 | High-performance asynchronous API engine |
+| **Web Server** | Express | 4.21.2 | REST API, SSE streaming, and middleware pipeline |
+| **Primary Database** | PostgreSQL | 16.0 | 16 relational tables, cascades, and composite indexes |
+| **Document Store** | MongoDB Atlas | 8.24.8 | Scalable document storage for AST scans and raw logs |
+| **Encryption** | AES-256-GCM | Native Crypto | Cryptographic credential encryption vault |
+| **Password Hashing** | Bcryptjs | 2.4.3 | Salted password hashing (12 rounds) |
+| **Schema Validation** | Zod | 3.24.1 | Strict type-safe request payload validation |
+| **Real-Time Telemetry** | Server-Sent Events | Standard SSE | Live stage transition and log streaming |
+
+---
+
+## 🚀 Quick Start & Local Installation
+
+### Prerequisites
+- Node.js (v18+) & npm (v9+)
+- PostgreSQL (v14+) running locally or accessible remotely
+- Git (v2.30+)
+
+### 1. Clone & Install
 ```bash
-# Clone the repository
 git clone https://github.com/manishvenki/pipelineone-project.git
 cd pipelineone-project
+npm run install:all
+```
 
-# Install dependencies
-npm install
-npm --prefix server install
-npm --prefix client install
+### 2. Configure Environment
+```bash
+cp .env.example .env
+```
+Ensure `.env` contains your PostgreSQL credentials:
+```env
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+JWT_SECRET=your_secure_jwt_secret_min_32_characters_long
+ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/pipeline_one
+```
 
-# Start both backend and frontend concurrently
+### 3. Initialize Database Migrations
+```bash
+npm --prefix server run migrate
+```
+
+### 4. Launch Application
+Pipeline One includes one-click orchestration scripts for all major operating systems:
+
+```bash
+# Windows PowerShell
+.\run.ps1
+
+# Windows CMD
+run.bat
+
+# Linux / macOS
+./run.sh
+
+# Or via npm
 npm run dev
-
-# Or start services individually:
-npm --prefix server run dev   # Backend on http://localhost:5000
-npm --prefix client run dev   # Frontend on http://localhost:5173
 ```
 
-## 11. Testing & Quality Gates
-Execute the comprehensive automated test suite (59 tests across 16 suites):
+- **Frontend Console:** [http://localhost:5173](http://localhost:5173)
+- **Backend API:** [http://localhost:5000](http://localhost:5000)
+- **Health Endpoint:** [http://localhost:5000/api/health](http://localhost:5000/api/health)
+
+---
+
+## 🧪 Testing
+
+Pipeline One includes an automated 16-suite native test suite covering unit, integration, SSRF defense, multi-user tenant isolation, and full end-to-end deployment lifecycles:
+
 ```bash
-npm --prefix server test
+npm run test
 ```
-Build the frontend for production with code-splitting:
-```bash
-npm --prefix client run build
+
 ```
+TAP version 13
+1..59
+# tests 59
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 44535
+```
+
+---
+
+## 📚 Documentation Index
+
+For in-depth documentation, please refer to:
+- [Architecture & System Design](docs/ARCHITECTURE.md)
+- [REST API Reference](docs/API.md)
+- [Installation Guide](docs/INSTALLATION.md)
+- [Configuration Reference](docs/CONFIGURATION.md)
+- [Security Architecture](docs/SECURITY.md)
+- [Production Deployment](docs/DEPLOYMENT.md)
+- [Contributing Guidelines](docs/CONTRIBUTING.md)
 
 ---
 
 ## 📄 License
-This project is licensed under the MIT License.
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+© 2026 Pipeline One Team. All rights reserved.
