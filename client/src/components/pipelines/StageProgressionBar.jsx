@@ -21,14 +21,10 @@ const STAGES = [
 ];
 
 export const StageProgressionBar = ({ status, currentStage = null, executionEvents = [] }) => {
-  // Determine status for each macro stage
-  // Macro stage status: 'completed' | 'active' | 'failed' | 'pending' | 'skipped'
-
   const isFailed = status === 'failed';
   const isCancelled = status === 'cancelled';
   const isSuccess = status === 'success';
 
-  // Helper to check if a stage was skipped (e.g. Docker when not configured)
   const dockerSkipped = executionEvents.some(
     (e) => (e.stage === 'docker_building' || e.stage === 'docker') && e.status === 'skipped'
   );
@@ -78,30 +74,30 @@ export const StageProgressionBar = ({ status, currentStage = null, executionEven
     <div className="w-full py-4">
       <div className="flex items-center justify-between relative">
         {/* Connecting line */}
-        <div className="absolute top-1/2 left-4 right-4 h-0.5 bg-slate-800 -translate-y-1/2 z-0" />
+        <div className="absolute top-1/2 left-4 right-4 h-0.5 bg-slate-200 -translate-y-1/2 z-0" />
 
-        {STAGES.map((stg, idx) => {
+        {STAGES.map((stg) => {
           const state = getStageState(stg.key);
           const Icon = stg.icon;
 
-          let badgeStyle = 'bg-slate-900 border-slate-700 text-slate-500';
-          let iconContent = <Clock className="w-4 h-4 text-slate-500" />;
+          let badgeStyle = 'bg-white border-slate-200 text-slate-400 shadow-xs';
+          let iconContent = <Clock className="w-4 h-4 text-slate-400" />;
 
           if (state === 'completed') {
-            badgeStyle = 'bg-emerald-950/80 border-emerald-500 text-emerald-400 shadow-lg shadow-emerald-500/20';
-            iconContent = <CheckCircle2 className="w-4 h-4 text-emerald-400" />;
+            badgeStyle = 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-xs';
+            iconContent = <CheckCircle2 className="w-4 h-4 text-emerald-600" />;
           } else if (state === 'active') {
-            badgeStyle = 'bg-blue-950/80 border-blue-500 text-blue-400 shadow-lg shadow-blue-500/20 animate-pulse';
-            iconContent = <Loader2 className="w-4 h-4 text-blue-400 animate-spin" />;
+            badgeStyle = 'bg-blue-50 border-blue-500 text-blue-700 ring-2 ring-blue-500/20 shadow-xs animate-pulse';
+            iconContent = <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />;
           } else if (state === 'failed') {
-            badgeStyle = 'bg-rose-950/80 border-rose-500 text-rose-400 shadow-lg shadow-rose-500/20';
-            iconContent = <XCircle className="w-4 h-4 text-rose-400" />;
+            badgeStyle = 'bg-red-50 border-red-300 text-red-700 shadow-xs';
+            iconContent = <XCircle className="w-4 h-4 text-red-600" />;
           } else if (state === 'cancelled') {
-            badgeStyle = 'bg-amber-950/80 border-amber-500 text-amber-400';
-            iconContent = <MinusCircle className="w-4 h-4 text-amber-400" />;
+            badgeStyle = 'bg-amber-50 border-amber-300 text-amber-800 shadow-xs';
+            iconContent = <MinusCircle className="w-4 h-4 text-amber-600" />;
           } else if (state === 'skipped') {
-            badgeStyle = 'bg-slate-900/60 border-slate-800 text-slate-600 border-dashed';
-            iconContent = <MinusCircle className="w-4 h-4 text-slate-600" />;
+            badgeStyle = 'bg-slate-50 border-slate-200 text-slate-400 border-dashed';
+            iconContent = <MinusCircle className="w-4 h-4 text-slate-400" />;
           }
 
           return (
@@ -113,19 +109,19 @@ export const StageProgressionBar = ({ status, currentStage = null, executionEven
               </div>
               <div className="mt-2 text-center">
                 <span
-                  className={`text-xs font-medium block transition-colors ${
+                  className={`text-xs font-semibold block transition-colors ${
                     state === 'active'
-                      ? 'text-blue-400 font-semibold'
+                      ? 'text-blue-600'
                       : state === 'completed'
-                      ? 'text-emerald-400'
+                      ? 'text-emerald-700'
                       : state === 'failed'
-                      ? 'text-rose-400'
-                      : 'text-slate-400'
+                      ? 'text-red-700'
+                      : 'text-slate-600'
                   }`}
                 >
                   {stg.label}
                 </span>
-                <span className="text-[10px] text-slate-500 capitalize">
+                <span className="text-[10px] text-slate-400 capitalize font-medium">
                   {state}
                 </span>
               </div>
@@ -138,4 +134,3 @@ export const StageProgressionBar = ({ status, currentStage = null, executionEven
 };
 
 export default StageProgressionBar;
-

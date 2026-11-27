@@ -57,6 +57,7 @@ CREATE TABLE IF NOT EXISTS projects (
 
 CREATE INDEX IF NOT EXISTS idx_projects_user ON projects(user_id);
 CREATE INDEX IF NOT EXISTS idx_projects_created_at ON projects(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_projects_user_created ON projects(user_id, created_at DESC);
 
 -- 4. Project Repositories Table (Associated GitHub Repository Details)
 CREATE TABLE IF NOT EXISTS project_repositories (
@@ -83,7 +84,7 @@ CREATE INDEX IF NOT EXISTS idx_project_repos_fullname ON project_repositories(fu
 CREATE TABLE IF NOT EXISTS user_settings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE UNIQUE,
-    theme VARCHAR(50) DEFAULT 'dark',
+    theme VARCHAR(50) DEFAULT 'arctic',
     notifications_enabled BOOLEAN DEFAULT true,
     auto_deploy_enabled BOOLEAN DEFAULT false,
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -233,6 +234,8 @@ CREATE INDEX IF NOT EXISTS idx_pipeline_exec_user ON pipeline_executions(user_id
 CREATE INDEX IF NOT EXISTS idx_pipeline_exec_project ON pipeline_executions(project_id);
 CREATE INDEX IF NOT EXISTS idx_pipeline_exec_status ON pipeline_executions(status);
 CREATE INDEX IF NOT EXISTS idx_pipeline_exec_created ON pipeline_executions(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_pipeline_exec_user_created ON pipeline_executions(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_pipeline_exec_user_status ON pipeline_executions(user_id, status);
 
 -- 13. Pipeline Events Table (Persistent state audit log & SSE stream buffer)
 CREATE TABLE IF NOT EXISTS pipeline_events (

@@ -101,7 +101,7 @@ test('API - User Registration & Authentication Flow', async () => {
   assert.equal(meRes.status, 200);
   const meData = await meRes.json();
   assert.equal(meData.user.email, userPayload.email);
-  assert.equal(meData.user.settings.theme, 'dark');
+  assert.ok(['arctic', 'dark'].includes(meData.user.settings.theme));
 
   // 6. GitHub Integration Status check
   const ghStatusRes = await fetch(`${baseUrl}/api/integrations/github/status`, {

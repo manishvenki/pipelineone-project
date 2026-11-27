@@ -594,7 +594,7 @@ export const DeploymentsPage = () => {
                 </label>
               </div>
 
-              <div className="bg-[#0B0F19] border border-slate-800 rounded-xl p-3 font-mono text-[11px] h-64 overflow-y-auto space-y-1.5 shadow-inner">
+              <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-3 font-mono text-[11px] h-64 overflow-y-auto space-y-1.5 shadow-inner">
                 {activeEvents.length === 0 ? (
                   <p className="text-slate-500 italic">No output logs recorded yet...</p>
                 ) : (

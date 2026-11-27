@@ -259,7 +259,7 @@ export const LiveTerminalLogViewer = ({
       {/* Terminal Output Body */}
       <div
         ref={scrollContainerRef}
-        className="flex-1 p-4 overflow-y-auto font-mono text-xs leading-relaxed space-y-1 select-text bg-[#0B0F19]"
+        className="flex-1 p-4 overflow-y-auto font-mono text-xs leading-relaxed space-y-1 select-text bg-slate-950"
       >
         {filteredLogs.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-slate-500 space-y-2">

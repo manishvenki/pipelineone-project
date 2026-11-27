@@ -28,11 +28,11 @@ export const registerUser = async ({ email, password, name }) => {
   const userRes = await db.query(insertUserSql, [normalizedEmail, hashedPassword, name.trim(), null]);
   const user = userRes.rows[0];
 
-  // Create default user settings
+  // Create default user settings (Arctic Professional theme)
   await db.query(
     `INSERT INTO user_settings (user_id, theme, notifications_enabled, auto_deploy_enabled)
      VALUES ($1, $2, $3, $4)`,
-    [user.id, 'dark', true, false]
+    [user.id, 'arctic', true, false]
   );
 
   // Log activity

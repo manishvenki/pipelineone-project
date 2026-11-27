@@ -397,9 +397,9 @@ export const BuildsPage = () => {
               </div>
 
               {/* Terminal View */}
-              <div className="bg-[#0B0F19] rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+              <div className="bg-slate-900 rounded-2xl border border-slate-700/80 overflow-hidden shadow-sm">
                 {/* Terminal Header */}
-                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs text-slate-400">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-800/80 border-b border-slate-700 text-xs text-slate-300">
                   <div className="flex items-center gap-2">
                     <Terminal className="w-4 h-4 text-blue-400" />
                     <span className="font-mono font-medium text-slate-200">build.log</span>

@@ -337,7 +337,7 @@ const executeFallbackQuery = async (text, params) => {
     const settings = {
       id,
       user_id: params[0],
-      theme: params[1] || 'dark',
+      theme: params[1] || 'arctic',
       notifications_enabled: params[2] !== undefined ? params[2] : true,
       auto_deploy_enabled: params[3] !== undefined ? params[3] : false,
       created_at: now,
